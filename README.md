@@ -344,10 +344,9 @@ secureflow/
 ## Resume bullets
 
 Per spec Section 11: leave numbers as placeholders until you've actually run
-the pipeline at scale and measured them. The bullets below use only numbers
-this repo has actually measured (see "Real benchmark numbers" above); where
-a spec-suggested bullet needs a number not yet measured, it's left as `[X]`
-rather than invented.
+the pipeline at scale and measured them. Every number below is one this repo
+has actually measured (see "Real benchmark numbers" above) -- nothing here
+is invented.
 
 - Architected a secure, multi-stage ETL pipeline processing **55 million**
   synthetic records (5M customers, 50M transactions) using **Apache Spark**
