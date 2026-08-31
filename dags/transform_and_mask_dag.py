@@ -37,6 +37,8 @@ SPARK_CONF = {
     # executors on spark-worker-* need a routable host to call back to.
     "spark.driver.host": "airflow-scheduler",
     "spark.driver.bindAddress": "0.0.0.0",
+    "spark.driver.memory": "2g",
+    "spark.executor.memory": "3g",
 }
 
 SPARK_JOBS_DIR = "/opt/airflow/spark_jobs"

@@ -16,6 +16,7 @@ raises (failing the DAG) if it doesn't pass, per Section 9.
 Usage:
     spark-submit silver_to_gold.py
     spark-submit silver_to_gold.py --enable-salting   # force manual salting demo
+    spark-submit silver_to_gold.py --disable-aqe      # for an AQE-off baseline benchmark
 """
 from __future__ import annotations
 
@@ -59,8 +60,9 @@ def write_or_replace_partition(spark, df, table: str, partition_cols: list[str])
         writer.create()
 
 
-def run(enable_salting: bool) -> None:
-    spark = build_spark_session("silver_to_gold")
+def run(enable_salting: bool, disable_aqe: bool = False) -> None:
+    extra_conf = {"spark.sql.adaptive.enabled": "false"} if disable_aqe else None
+    spark = build_spark_session("silver_to_gold", extra_conf=extra_conf)
 
     transactions = spark.table(f"{CATALOG}.silver.transactions_masked")
     customers = spark.table(f"{CATALOG}.silver.customers_masked")
@@ -152,8 +154,9 @@ def run(enable_salting: bool) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--enable-salting", action="store_true")
+    parser.add_argument("--disable-aqe", action="store_true", help="For before/after benchmarking (Section 6.3 of the spec).")
     args = parser.parse_args()
-    run(args.enable_salting)
+    run(args.enable_salting, disable_aqe=args.disable_aqe)
 
 
 if __name__ == "__main__":

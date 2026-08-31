@@ -33,6 +33,8 @@ DEFAULT_ARGS = {
 SPARK_CONF = {
     "spark.driver.host": "airflow-scheduler",
     "spark.driver.bindAddress": "0.0.0.0",
+    "spark.driver.memory": "2g",
+    "spark.executor.memory": "3g",
 }
 
 with DAG(

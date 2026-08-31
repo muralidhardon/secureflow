@@ -156,8 +156,8 @@ services:
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
       SPARK_NO_DAEMONIZE: "true"
-      SPARK_WORKER_CORES: "2"
-      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_CORES: "3"
+      SPARK_WORKER_MEMORY: "4g"
     depends_on:
       spark-master:
         condition: service_healthy
@@ -168,8 +168,8 @@ services:
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
     environment:
       SPARK_NO_DAEMONIZE: "true"
-      SPARK_WORKER_CORES: "2"
-      SPARK_WORKER_MEMORY: "2g"
+      SPARK_WORKER_CORES: "3"
+      SPARK_WORKER_MEMORY: "4g"
     depends_on:
       spark-master:
         condition: service_healthy
